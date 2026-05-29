@@ -1,0 +1,15 @@
+<div class="card" (click)="onSeleccionar()" role="button" tabindex="0" title="Haz clic para editar">
+  <div class="card__info">
+    <span class="card__nombre">{{ product.nombre }}</span>
+    <span class="card__precio">{{ product.precio | number:'1.2-2' }}</span>
+  </div>
+  <button 
+    class="card__btn-eliminar" 
+    (click)="onEliminar($event)" 
+    type="button"
+    title="Eliminar producto"
+    [attr.aria-label]="'Eliminar ' + product.nombre"
+  >
+    ✕
+  </button>
+</div>

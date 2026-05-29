@@ -1,0 +1,90 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    animation: slideInUp 0.6s ease-out;
+  }
+
+  &__logo {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    animation: fadeIn 0.8s ease-out 0.1s both;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.2));
+    }
+  }
+
+  &__title {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--color-text-primary);
+    animation: fadeIn 0.8s ease-out 0.2s both;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr 380px;
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+  }
+
+  &__section {
+    padding: var(--spacing-xl);
+    animation: fadeIn 0.8s ease-out 0.3s both;
+
+    &--list {
+      border-right: 1px solid var(--color-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface);
+
+      @media (max-width: 768px) {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+    }
+
+    &--form {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background: var(--color-surface-alt);
+      padding: var(--spacing-xl);
+
+      @media (max-width: 768px) {
+        background: var(--color-surface);
+      }
+    }
+  }
+}

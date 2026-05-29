@@ -1,0 +1,26 @@
+<div class="page">
+  <header class="page__header">
+    <div class="page__logo">
+      📦
+    </div>
+    <h1 class="page__title">Gestión de Productos</h1>
+  </header>
+
+  <main class="page__content">
+    <section class="page__section page__section--list">
+      <app-product-list
+        [products]="products"
+        (eliminar)="onEliminar($event)"
+        (seleccionar)="onSeleccionar($event)">
+      </app-product-list>
+    </section>
+
+    <section class="page__section page__section--form">
+      <app-product-form
+        [productoEditar]="productoEditar"
+        (crear)="onCrear($event)"
+        (actualizar)="onActualizar($event)">
+      </app-product-form>
+    </section>
+  </main>
+</div>

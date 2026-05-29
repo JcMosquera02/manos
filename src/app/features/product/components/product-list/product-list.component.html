@@ -1,0 +1,26 @@
+<div class="list-container">
+  <ng-container *ngIf="products.length === 0; else conProductos">
+    <div class="list__empty">
+      <div class="list__empty-icon">
+        ⓘ
+      </div>
+      <p class="list__empty-text">No hay productos para mostrar</p>
+      <p style="font-size: 0.85rem; opacity: 0.5; margin-top: 8px;">Crea tu primer producto usando el formulario</p>
+    </div>
+  </ng-container>
+
+  <ng-template #conProductos>
+    <div class="list__header">
+      <span class="list__count">📦 {{ products.length }} producto{{ products.length !== 1 ? 's' : '' }}</span>
+    </div>
+    <div class="list__items">
+      <app-product-card
+        *ngFor="let product of products; let i = index"
+        [product]="product"
+        [attr.data-index]="i"
+        (eliminar)="onEliminar($event)"
+        (seleccionar)="onSeleccionar($event)">
+      </app-product-card>
+    </div>
+  </ng-template>
+</div>
